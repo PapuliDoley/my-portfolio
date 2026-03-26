@@ -1,0 +1,221 @@
+/* --- Global Theme: Retro Pastel OS --- */
+:root {
+  /* Pastel Palette */
+  --pastel-bg: #fdfcfc;        /* Off-white background */
+  --pastel-lavender: #e6e6fa;  /* Primary accents */
+  --pastel-mint: #e0fff3;      /* Secondary accents */
+  --pastel-rose: #ffedf2;      /* Highlights/Blink */
+  --text-main: #2d3436;        /* Dark gray for contrast */
+  --text-muted: #636e72;
+  --window-border: #dcdde1;    /* Subtle border */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--pastel-bg);
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* --- The Grid Background (Now Subtle Gray) --- */
+.grid-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-image: 
+    linear-gradient(rgba(220, 221, 225, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 221, 225, 0.4) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  transform: perspective(1000px) rotateX(60deg);
+  transform-origin: center bottom;
+  opacity: 0.6;
+}
+
+/* --- Layout --- */
+.layout {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.content-area {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+/* --- Window Styling: Flat & Pastel --- */
+.window {
+  background: white;
+  border: 1px solid var(--window-border);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05); /* Flat retro shadow */
+  border-radius: 2px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.header {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--window-border);
+}
+
+/* Flat Pastel Headers */
+.purple-header { background: #dcd6f7; } /* Soft Purple */
+.neon-header { background: #a8e6cf; }   /* Soft Mint */
+.black-header { background: #f1f2f6; }  /* Light Gray */
+
+/* --- Profile Photo --- */
+.profile-image-container {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background: #fbfbfb;
+}
+
+.profile-photo {
+  width: 130px;
+  height: 130px;
+  border: 4px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  object-fit: cover;
+  image-rendering: auto; /* Keeping default for photos */
+}
+
+/* --- Nav & Socials --- */
+.icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 15px;
+  gap: 15px;
+}
+
+.icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.65rem;
+  transition: transform 0.2s;
+}
+
+.icon-box:hover {
+  transform: translateY(-3px);
+  color: #6c5ce7; /* Soft purple on hover */
+}
+
+.social-pixel-icon { 
+  width: 28px; 
+  height: 28px; 
+  image-rendering: pixelated; 
+  margin-bottom: 4px;
+}
+
+.nav-links { list-style: none; padding: 10px; margin: 0; }
+.clickable-link {
+  padding: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  transition: 0.2s;
+}
+.clickable-link:hover {
+  background: var(--pastel-rose);
+  color: black;
+  padding-left: 20px;
+}
+
+/* --- Polish Effects --- */
+.pixel-divider {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #dcd6f7, #dcd6f7 4px, transparent 4px, transparent 8px);
+  margin: 15px 0;
+}
+
+.main-display .body { padding: 25px; line-height: 1.7; }
+strong { color: #6c5ce7; } /* Make bold text pop with lavender */
+
+.blink { 
+  display: inline-block;
+  color: #ff8b94; /* Pastel Red */
+  margin-left: 5px;
+  animation: blink-anim 1s step-end infinite;
+}
+
+@keyframes blink-anim { 50% { opacity: 0; } }
+.fade-in { animation: fadeIn 0.5s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========================================= */
+/* --- NEW COMPACT PROJECT DIALOGUE CSS --- */
+/* ========================================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Softer overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+/* Define the very small dialogue box */
+.small-dialogue {
+  width: 300px; /* Small width */
+  min-height: auto; /* Hugs content */
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.1); /* Stronger flat shadow */
+}
+
+/* Project list styling */
+.project-bullet-list {
+  list-style-type: square; /* Square bullets for retro feel */
+  padding: 0 15px 15px 25px; /* Adjust padding for list indentation */
+  margin: 0;
+  color: #6c5ce7; /* Bullets are pastel purple */
+}
+
+.project-bullet-list li {
+  margin-bottom: 8px; /* Space between bullets */
+}
+
+.project-bullet-item {
+  text-decoration: none;
+  color: var(--text-main); /* Dark text for links */
+  font-size: 0.75rem; /* Smaller font for compact look */
+  transition: color 0.2s;
+}
+
+.project-bullet-item:hover {
+  color: #ff8b94; /* Pastel Red/Pink on hover */
+  text-decoration: underline;
+}
+
+.dialogue-instr {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 10px 15px 5px 15px;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+.close-btn:hover { color: #ff8b94; }
